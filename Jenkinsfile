@@ -13,7 +13,9 @@ pipeline {
 
         stage("Checkout from SCM"){
                 steps {
-                    git branch: 'main', credentialsId: 'github', url: 'lavanyamanikadan/jenkins-end-end-project.git'
+                    git branch: 'main',
+						credentialsId: 'github',
+						url: 'lavanyamanikadan/jenkins-end-end-project.git'
                 }
         }
 
