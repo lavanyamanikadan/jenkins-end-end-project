@@ -7,14 +7,9 @@ pipeline {
     }
 
     stages {
-        stage('Cleanup Workspace') {
-            steps {
-                cleanWs()
-            }
-        }
-
         stage('Build Application') {
             steps {
+                sh 'ls -la'
                 sh 'mvn clean package'
             }
         }
