@@ -1,35 +1,30 @@
 pipeline {
-    agent any
+    agent {
+        label 'Jenkins-Agent'
+    }
+
     tools {
         jdk 'java17'
         maven 'Maven3'
     }
-  stages{
-        stage("Cleanup Workspace"){
-                steps {
-                cleanWs()
-                }
-        }
 
-        stage("Checkout from SCM"){
-                steps {
-                    git branch: 'main',
-						credentialsId: 'github',
-						url: 'lavanyamanikadan/jenkins-end-end-project.git'
-                }
-        }
-
-        stage("Build Application"){
+    stages {
+        stage('Cleanup Workspace') {
             steps {
-                sh "mvn clean package"
+                cleanWs()
             }
+        }
 
-       }
-        
-       stage("Test Application"){
-           steps {
-                 sh "mvn test"
-                 }
-	          }	
-           }
-       }
+        stage('Build Application') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+    }
+}
